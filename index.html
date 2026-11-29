@@ -426,6 +426,15 @@
     margin-top: 36px;
     line-height: 1.7;
   }
+
+  /* ---------- "includes" lists ---------- */
+  .inc-label { font-size: 11.5px; letter-spacing: 1.8px; color: var(--gold); margin: 14px 0 6px 0; }
+  .includes { list-style: none; margin: 0; padding: 0; }
+  .includes li { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 9px 0; font-size: 15.5px; line-height: 1.4; color: var(--ink); }
+  .includes li .ck { color: var(--gold); font-weight: 600; flex: 0 0 auto; margin-top: 0; }
+  .includes li .en { display: block; font-style: italic; color: var(--muted); font-size: 14px; margin-top: 1px; }
+  .area-hint { font-size: 14px; color: var(--gold); margin: 12px 2px 0 2px; display: none; }
+  .summary-row .price .incl { color: var(--muted); font-size: 13.5px; font-weight: 400; }
 </style>
 </head>
 <body>
@@ -456,7 +465,7 @@
     <div class="brand-title">VÉDICA PRANA</div>
     <div class="eyebrow">BALA RANNI · NUMERÓLOGA VÉDICA CERTIFICADA</div>
     <h1>Agenda tu Lectura<br>Book a Reading</h1>
-    <p class="subhead">Selecciona tus servicios y envía tu solicitud · Select your services and send your request</p>
+    <p class="subhead">Selecciona tu servicio y envía tu solicitud · Select your service and send your request</p>
   </header>
 
   <div class="steps-indicator">
@@ -485,19 +494,12 @@
     <p class="section-label">SERVICIOS · SERVICES</p>
     <div id="service-list"></div>
 
-    <p class="section-label" style="margin-top:22px;">AGREGAR · ADD ON</p>
-    <div id="addon-list"></div>
-
     <div class="focus-wrap" id="focus-wrap">
       <div class="focus-inner">
-        <p class="section-label" style="margin-top:18px;">ÁREA DE ENFOQUE · FOCUS AREA <span style="color:var(--muted); letter-spacing:0; font-size:13.5px;">(+$10.000 c/u · each)</span></p>
+        <p class="section-label" style="margin-top:18px;">ELIGE 1 ÁREA DE ENFOQUE · CHOOSE 1 FOCUS AREA <span style="color:var(--muted); letter-spacing:0; font-size:13.5px;">(incluida · included)</span></p>
         <div class="focus-grid" id="focus-list"></div>
+        <p class="area-hint" id="area-hint">Elige 1 área para continuar · Choose 1 area to continue</p>
       </div>
-    </div>
-
-    <div class="focus-note" id="included-note" style="display:none;">
-      ✦ Este servicio incluye todas las áreas de enfoque sin costo adicional.<br>
-      This service includes all focus areas at no extra cost.
     </div>
 
     <div class="totalbar">
@@ -590,50 +592,54 @@
       id: "basic",
       nameEs: "Consulta Numerológica Básica",
       nameEn: "Basic Numerology Consultation",
-      meta: "30 min",
-      price: 18000,
+      meta: "30 min · incluye 1 área de enfoque · includes 1 focus area",
+      price: 28500,
       popular: true,
-      enablesFocus: true
+      includes: [
+        { es: "Tu grilla numerológica: personalidad, color y día favorables", en: "Your numerology grid: personality, favorable colour & day" },
+        { es: "1 área de enfoque a tu elección: carrera y dinero, salud, pareja e hijos, o nombre", en: "1 focus area of your choice: career & money, health, relationship & children, or name" },
+        { es: "Informe PDF de tu consulta", en: "PDF report of your consultation" }
+      ]
     },
     {
-      id: "marriage",
-      nameEs: "Compatibilidad Numerológica Matrimonial",
-      nameEn: "Marriage Numerology Match & Correction",
+      id: "integral",
+      nameEs: "Lectura Integral: Ciclo de Vida + Remedios",
+      nameEn: "Complete Reading: Life Cycle + Remedies",
+      meta: "60 min · incluye las 4 áreas de enfoque · includes all 4 focus areas",
+      price: 45500,
+      includes: [
+        { es: "Análisis completo de tu grilla: personalidad, color y día favorables", en: "Complete grid analysis: personality, favorable colour & day" },
+        { es: "Tu ciclo de vida actual", en: "Your current life cycle" },
+        { es: "Las 4 áreas de enfoque incluidas: carrera y dinero, salud, pareja e hijos, nombre", en: "All 4 focus areas included: career & money, health, relationship & children, name" },
+        { es: "Remedios personalizados", en: "Personalized remedies" },
+        { es: "Informe PDF de tu lectura", en: "PDF report of your reading" }
+      ]
+    },
+    {
+      id: "couple",
+      nameEs: "Compatibilidad de Pareja + Remedios",
+      nameEn: "Couple Compatibility + Remedies",
       meta: "60 min · por pareja · per couple",
-      price: 40000
-    },
-    {
-      id: "detailed",
-      nameEs: "Análisis Detallado de Grilla + Remedios",
-      nameEn: "Detailed Chart/Grid Analysis + Remedies",
-      meta: "60 min · incluye todas las áreas de enfoque · includes all focus areas",
-      price: 50000,
-      includesAllFocus: true
+      price: 57500,
+      includes: [
+        { es: "Consulta básica para ambos: personalidad, color y día favorables", en: "Basic consultation for both: personality, favorable colour & day" },
+        { es: "Análisis de compatibilidad de la pareja", en: "Couple compatibility analysis" },
+        { es: "Remedios para la pareja", en: "Remedies for the couple" },
+        { es: "Informe PDF de la sesión", en: "PDF report of the session" }
+      ]
     }
   ];
 
   var FOCUS_AREAS = [
-    { id: "career", es: "Carrera", en: "Career", price: 10000 },
-    { id: "money", es: "Dinero", en: "Money Flow", price: 10000 },
-    { id: "relationship_children", es: "Pareja e Hijos", en: "Relationship & Children", price: 10000 },
-    { id: "health", es: "Salud", en: "Health", price: 10000 }
+    { id: "career_money", es: "Carrera y Dinero", en: "Career & Money Flow" },
+    { id: "health", es: "Salud", en: "Health" },
+    { id: "relationship_children", es: "Pareja e Hijos", en: "Relationship & Children" },
+    { id: "name", es: "Corrección y Alineación de Nombre", en: "Name Correction & Alignment" }
   ];
-
-  var ADDONS = [
-    {
-      id: "namecorrection",
-      nameEs: "Corrección y Alineación de Nombre",
-      nameEn: "Name Correction & Alignment",
-      meta: "30 min",
-      price: 10000
-    }
-  ];
-
 
   var state = {
-    selectedServices: {},
-    selectedFocus: {},
-    selectedAddons: {},
+    service: null,
+    area: null,
     name: "",
     dob: "",
     contact: "",
@@ -654,6 +660,14 @@
 
   // ---------- render service list ----------
   var serviceListEl = document.getElementById("service-list");
+  var focusListEl = document.getElementById("focus-list");
+
+  function includesHtml(items) {
+    return '<ul class="includes">' + items.map(function (it) {
+      return '<li><span class="ck">✓</span><span>' + it.es + '<span class="en">' + it.en + '</span></span></li>';
+    }).join("") + '</ul>';
+  }
+
   SERVICES.forEach(function (svc) {
     var card = document.createElement("div");
     card.className = "card";
@@ -666,132 +680,77 @@
           '<span class="card-price">' + fmt(svc.price) + '</span>' +
         '</div>' +
         '<div class="card-meta">' + svc.meta + '</div>' +
+        '<div class="inc-label">INCLUYE · INCLUDES</div>' +
+        includesHtml(svc.includes) +
       '</div>';
     card.addEventListener("click", function () {
-      toggleService(svc.id, card);
+      selectService(svc.id);
     });
     serviceListEl.appendChild(card);
   });
 
-  // ---------- render add-on list ----------
-  var addonListEl = document.getElementById("addon-list");
-  ADDONS.forEach(function (addon) {
-    var card = document.createElement("div");
-    card.className = "card";
-    card.dataset.id = addon.id;
-    card.innerHTML =
-      '<div class="checkbox"><svg viewBox="0 0 12 12" fill="none"><path d="M1.5 6.3L4.5 9.3L10.5 2.7" stroke="#241238" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
-      '<div class="card-body">' +
-        '<div class="card-top">' +
-          '<span class="card-name">' + addon.nameEs + '<span class="en">· ' + addon.nameEn + '</span></span>' +
-          '<span class="card-price">+' + fmt(addon.price) + '</span>' +
-        '</div>' +
-        '<div class="card-meta">' + addon.meta + '</div>' +
-      '</div>';
-    card.addEventListener("click", function () {
-      toggleAddon(addon.id, card);
-    });
-    addonListEl.appendChild(card);
-  });
-
-  function toggleAddon(id, card) {
-    if (state.selectedAddons[id]) {
-      delete state.selectedAddons[id];
-      card.classList.remove("selected");
-    } else {
-      state.selectedAddons[id] = true;
-      card.classList.add("selected");
-    }
-    updateTotal();
-  }
-
-  // ---------- render focus list ----------
-  var focusListEl = document.getElementById("focus-list");
+  // ---------- render focus list (choose exactly 1, Basic only) ----------
   FOCUS_AREAS.forEach(function (fa) {
     var chip = document.createElement("div");
     chip.className = "focus-chip";
     chip.dataset.id = fa.id;
     chip.innerHTML =
       '<div class="dot"></div>' +
-      '<span>' + fa.es + ' <span class="en">· ' + fa.en + '</span></span>' +
-      '<span class="focus-price">+' + fmt(fa.price) + '</span>';
+      '<span>' + fa.es + ' <span class="en">· ' + fa.en + '</span></span>';
     chip.addEventListener("click", function () {
-      toggleFocus(fa.id, chip);
+      state.area = fa.id;
+      refreshSelection();
+      updateTotal();
     });
     focusListEl.appendChild(chip);
   });
 
-  function toggleService(id, card) {
-    if (state.selectedServices[id]) {
-      delete state.selectedServices[id];
-      card.classList.remove("selected");
-    } else {
-      state.selectedServices[id] = true;
-      card.classList.add("selected");
-    }
+  function selectService(id) {
+    state.service = (state.service === id) ? null : id;
+    if (state.service !== "basic") state.area = null;
+    refreshSelection();
     updateFocusVisibility();
     updateTotal();
   }
 
-  function toggleFocus(id, chip) {
-    if (state.selectedFocus[id]) {
-      delete state.selectedFocus[id];
-      chip.classList.remove("selected");
-    } else {
-      state.selectedFocus[id] = true;
-      chip.classList.add("selected");
-    }
-    updateTotal();
+  function refreshSelection() {
+    serviceListEl.querySelectorAll(".card").forEach(function (c) {
+      c.classList.toggle("selected", c.dataset.id === state.service);
+    });
+    focusListEl.querySelectorAll(".focus-chip").forEach(function (c) {
+      c.classList.toggle("selected", c.dataset.id === state.area);
+    });
   }
 
   function updateFocusVisibility() {
-    var basicSelected = !!state.selectedServices["basic"];
-    var detailedSelected = !!state.selectedServices["detailed"];
     var focusWrap = document.getElementById("focus-wrap");
-    var includedNote = document.getElementById("included-note");
+    focusWrap.classList.toggle("open", state.service === "basic");
+  }
 
-    if (detailedSelected) {
-      focusWrap.classList.remove("open");
-      includedNote.style.display = "block";
-    } else if (basicSelected) {
-      focusWrap.classList.add("open");
-      includedNote.style.display = "none";
-    } else {
-      focusWrap.classList.remove("open");
-      includedNote.style.display = "none";
-      // clear focus selections if basic gets deselected
-      state.selectedFocus = {};
-      focusListEl.querySelectorAll(".focus-chip").forEach(function (c) {
-        c.classList.remove("selected");
-      });
+  function getSelectedService() {
+    for (var i = 0; i < SERVICES.length; i++) {
+      if (SERVICES[i].id === state.service) return SERVICES[i];
     }
+    return null;
   }
-
-  function getSelectedServiceObjs() {
-    return SERVICES.filter(function (s) { return state.selectedServices[s.id]; });
-  }
-  function getSelectedFocusObjs() {
-    if (state.selectedServices["detailed"]) return [];
-    if (!state.selectedServices["basic"]) return [];
-    return FOCUS_AREAS.filter(function (f) { return state.selectedFocus[f.id]; });
-  }
-  function getSelectedAddonObjs() {
-    return ADDONS.filter(function (a) { return state.selectedAddons[a.id]; });
+  function getSelectedArea() {
+    for (var i = 0; i < FOCUS_AREAS.length; i++) {
+      if (FOCUS_AREAS[i].id === state.area) return FOCUS_AREAS[i];
+    }
+    return null;
   }
 
   function computeTotal() {
-    var total = 0;
-    getSelectedServiceObjs().forEach(function (s) { total += s.price; });
-    getSelectedFocusObjs().forEach(function (f) { total += f.price; });
-    getSelectedAddonObjs().forEach(function (a) { total += a.price; });
-    return total;
+    var svc = getSelectedService();
+    return svc ? svc.price : 0;
   }
 
   function updateTotal() {
-    var total = computeTotal();
-    document.getElementById("total-1").textContent = fmt(total);
-    var hasSelection = getSelectedServiceObjs().length > 0 || getSelectedAddonObjs().length > 0;
-    document.getElementById("to-step2").disabled = !hasSelection;
+    document.getElementById("total-1").textContent = fmt(computeTotal());
+    var svc = getSelectedService();
+    var needsArea = !!svc && svc.id === "basic" && !state.area;
+    document.getElementById("area-hint").style.display = needsArea ? "block" : "none";
+    document.getElementById("to-step2").disabled = !svc || needsArea;
   }
 
   // ---------- step navigation ----------
@@ -820,9 +779,8 @@
   });
 
   document.getElementById("start-over").addEventListener("click", function () {
-    state.selectedServices = {};
-    state.selectedFocus = {};
-    state.selectedAddons = {};
+    state.service = null;
+    state.area = null;
     state.name = "";
     state.dob = "";
     state.contact = "";
@@ -872,15 +830,17 @@
   // ---------- summary rendering ----------
   function buildSummaryLines() {
     var lines = [];
-    getSelectedServiceObjs().forEach(function (s) {
-      lines.push({ nameEs: s.nameEs, nameEn: s.nameEn, price: s.price });
-    });
-    getSelectedFocusObjs().forEach(function (f) {
-      lines.push({ nameEs: "Área de enfoque: " + f.es, nameEn: "Focus area: " + f.en, price: f.price });
-    });
-    getSelectedAddonObjs().forEach(function (a) {
-      lines.push({ nameEs: a.nameEs, nameEn: a.nameEn, price: a.price });
-    });
+    var svc = getSelectedService();
+    if (!svc) return lines;
+    lines.push({ nameEs: svc.nameEs, nameEn: svc.nameEn, price: svc.price });
+    if (svc.id === "basic") {
+      var a = getSelectedArea();
+      if (a) lines.push({ nameEs: "Área de enfoque: " + a.es, nameEn: "Focus area: " + a.en, price: null });
+    }
+    if (svc.id === "integral") {
+      lines.push({ nameEs: "Incluye las 4 áreas de enfoque", nameEn: "Includes all 4 focus areas", price: null });
+    }
+    lines.push({ nameEs: "Informe PDF", nameEn: "PDF report", price: null });
     return lines;
   }
 
@@ -892,7 +852,7 @@
       row.className = "summary-row";
       row.innerHTML =
         '<span class="name">' + line.nameEs + '<span class="en">' + line.nameEn + '</span></span>' +
-        '<span class="price">' + fmt(line.price) + '</span>';
+        '<span class="price">' + (line.price === null ? '<span class="incl">Incluido · Included</span>' : fmt(line.price)) + '</span>';
       rowsEl.appendChild(row);
     });
     var total = computeTotal();
@@ -927,7 +887,7 @@
       contact: state.contact,
       note: state.note,
       services: buildSummaryLines().map(function (l) {
-        return l.nameEs + " (" + fmt(l.price) + ")";
+        return l.nameEs + (l.price === null ? " (incluido)" : " (" + fmt(l.price) + ")");
       }).join(" | "),
       total: computeTotal()
     };
@@ -952,7 +912,7 @@
     }
     dbg.textContent += msg + "\n";
   }
-  dbgSay("DEBUG · build sheet-v2\nSHEET_ENDPOINT: " + (SHEET_ENDPOINT ? "SET (" + SHEET_ENDPOINT.slice(0, 48) + "…)" : "MISSING") + "\nWhatsApp: " + BALA_WHATSAPP);
+  dbgSay("DEBUG · build sheet-v3 prices-nov\nSHEET_ENDPOINT: " + (SHEET_ENDPOINT ? "SET (" + SHEET_ENDPOINT.slice(0, 48) + "…)" : "MISSING") + "\nWhatsApp: " + BALA_WHATSAPP);
   document.getElementById("send-whatsapp").addEventListener("click", function () { dbgSay("click WhatsApp → sending to sheet…"); logToSheet("WhatsApp"); });
   document.getElementById("send-email").addEventListener("click", function () { logToSheet("Email"); });
 
@@ -972,7 +932,7 @@
     if (state.note) body += "Nota · Note: " + state.note + "\n";
     body += "\nServicios seleccionados · Selected services:\n";
     lines.forEach(function (l) {
-      body += "• " + l.nameEs + " · " + l.nameEn + " — " + fmt(l.price) + "\n";
+      body += "• " + l.nameEs + " · " + l.nameEn + (l.price === null ? " — incluido · included" : " — " + fmt(l.price)) + "\n";
     });
     body += "\nTOTAL: " + fmt(computeTotal()) + " CLP\n";
     return body;
