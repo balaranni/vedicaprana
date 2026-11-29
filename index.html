@@ -724,7 +724,7 @@
 
   function updateFocusVisibility() {
     var focusWrap = document.getElementById("focus-wrap");
-    focusWrap.classList.toggle("open", state.service === "basic");
+    focusWrap.classList.remove("open"); // focus-area picker removed
   }
 
   function getSelectedService() {
@@ -748,7 +748,7 @@
   function updateTotal() {
     document.getElementById("total-1").textContent = fmt(computeTotal());
     var svc = getSelectedService();
-    var needsArea = !!svc && svc.id === "basic" && !state.area;
+    var needsArea = false; // no focus-area choice required
     document.getElementById("area-hint").style.display = needsArea ? "block" : "none";
     document.getElementById("to-step2").disabled = !svc || needsArea;
   }
