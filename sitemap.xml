@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://vedicaprana.cl/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vedicaprana.cl/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vedicaprana.cl/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedicaprana.cl/"/>
+  </url>
+  <url>
+    <loc>https://vedicaprana.cl/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vedicaprana.cl/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vedicaprana.cl/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vedicaprana.cl/"/>
+  </url>
+</urlset>
