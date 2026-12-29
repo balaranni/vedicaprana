@@ -108,3 +108,7 @@ footer .brand{justify-content:center;margin-bottom:8px}
 }
 @media(max-width:620px){.wrap{padding:0 20px}.card{padding:26px 24px}.grid4{grid-template-columns:1fr}}
 @media(max-width:520px){.wa-float span{display:none}.wa-float{padding:14px}.wa-float svg{width:30px;height:30px}body{font-size:18px}.brand{font-size:21px}.nav .btn{display:none}.nav .lang{margin-left:auto}}
+
+/* hero: Santiago / Andes background */
+.hero{background:linear-gradient(100deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.72) 36%,rgba(255,255,255,0) 68%),url(hero-bg.jpg) center bottom/cover no-repeat,#8fb4e3}
+.hero-mandala{display:none}
